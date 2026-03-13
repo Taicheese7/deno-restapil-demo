@@ -91,7 +91,7 @@ app.post("/api/login", async (c) => {
 });
 
 /* 上記以外の /api 以下へのアクセスにはログインが必要 */
-app.use("/api/*", jwt({ secret: JWT_SECRET, cookie: COOKIE_NAME }));
+app.use("/api/*", jwt({ secret: JWT_SECRET, cookie: COOKIE_NAME, alg: "HS256" }));
 // ↑ここで照合に成功すると jwtPayload というキーにJWTのペイロード（本体）が記録される
 // ↑ログインしていなければ「401 Unauthorized」が返される
 
